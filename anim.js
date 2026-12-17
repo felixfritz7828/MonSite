@@ -134,15 +134,26 @@
         });
 
         const updateVisibility = () => {
-            const visible = window.scrollY > 0;
-            backToTop.inert = !visible;
-            backToTop.classList.toggle('is-visible', visible);
-            if (shell) {
-                shell.inert = !visible;
-                shell.classList.toggle('is-visible', visible);
-            }
-            if (!visible) closeMenu();
-        };
+    const visible = window.scrollY > 0;
+
+    backToTop.inert = !visible;
+    backToTop.classList.toggle('is-visible', visible);
+
+    if (shell) {
+        shell.inert = !visible;
+        shell.classList.toggle('is-visible', visible);
+    }
+
+    if (!visible) closeMenu();
+};
+
+// Détection du défilement
+window.addEventListener('scroll', updateVisibility, { passive: true });
+window.addEventListener('pageshow', updateVisibility);
+
+// Vérification initiale
+requestAnimationFrame(updateVisibility);
+
         window.addEventListener('scroll', updateVisibility, {passive: true});
         window.addEventListener('pageshow', () => {
             closeMenu();
