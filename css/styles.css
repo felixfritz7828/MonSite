@@ -684,11 +684,6 @@ a:not(.gallery__link) {
     transition: transform 180ms ease;
 }
 
-a:not(.gallery__link):hover,
-a:not(.gallery__link):focus-visible {
-    transform: scale(1.04);
-}
-
 /* Titres cliquables sur les images de l’index */
 .gallery_overlay span {
     display: inline-block;
@@ -698,4 +693,10 @@ a:not(.gallery__link):focus-visible {
 .gallery__link:hover .gallery_overlay span,
 .gallery__link:focus-visible .gallery_overlay span {
     transform: scale(1.04);
+}
+
+/* Pas d'agrandissement au survol des liens de navigation */
+#nav a:hover,
+#nav a:focus-visible {
+    transform: none;
 }
